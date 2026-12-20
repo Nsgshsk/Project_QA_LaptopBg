@@ -65,17 +65,72 @@
     }, {
       "id": "e7e8b254-6eed-4533-a008-62f1eb1bdc01",
       "comment": "",
-      "command": "executeScript",
+      "command": "//executeScript",
       "target": "return document.querySelector('#new_customer').querySelector('#customer_email').checkValidity() && document.querySelector('#customer_password').value===document.querySelector('#customer_password_confirmation').value",
       "targets": [],
       "value": "r"
     }, {
       "id": "94d16d1a-6914-4850-9fd7-e7cc596fb9eb",
       "comment": "",
-      "command": "assert",
+      "command": "//assert",
       "target": "r",
       "targets": [],
       "value": "true"
+    }, {
+      "id": "8dda3886-9108-4df9-93e8-4f049750d4bc",
+      "comment": "",
+      "command": "clickAt",
+      "target": "css=.buy > button",
+      "targets": [
+        ["css=.buy > button", "css:finder"],
+        ["xpath=(//button[@name='button'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/main/section/form/div[7]/button", "xpath:idRelative"],
+        ["xpath=//div[7]/button", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "1e84b590-ccba-4a18-9551-99bb1e38f0cf",
+      "comment": "",
+      "command": "pause",
+      "target": "5000",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "6c087282-3e6e-4dc5-9c6e-51c19b3c82fe",
+      "comment": "",
+      "command": "waitForElementNotVisible",
+      "target": "css=.error:nth-child(3)",
+      "targets": [
+        ["css=.error:nth-child(3)", "css:finder"],
+        ["xpath=//div[@id='content']/main/section/form/div/p", "xpath:idRelative"],
+        ["xpath=//section/form/div/p", "xpath:position"],
+        ["xpath=//p[contains(.,'Полето е задължително, моля, въведете стойност.')]", "xpath:innerText"]
+      ],
+      "value": "30000"
+    }, {
+      "id": "e059d4a1-03d5-44e6-82df-acaf2e033de8",
+      "comment": "",
+      "command": "waitForElementNotVisible",
+      "target": "css=.error:nth-child(4)",
+      "targets": [
+        ["css=.error:nth-child(4)", "css:finder"],
+        ["xpath=//div[@id='content']/main/section/form/div[3]/p", "xpath:idRelative"],
+        ["xpath=//div[3]/p", "xpath:position"],
+        ["xpath=//p[contains(.,'Двете пароли не съвпадат')]", "xpath:innerText"]
+      ],
+      "value": "30000"
+    }, {
+      "id": "73d519e5-5f47-49cb-b95a-32e0e909c9b9",
+      "comment": "",
+      "command": "waitForElementNotVisible",
+      "target": "css=.error:nth-child(5)",
+      "targets": [
+        ["css=.error:nth-child(4)", "css:finder"],
+        ["xpath=//div[@id='content']/main/section/form/div[3]/p", "xpath:idRelative"],
+        ["xpath=//div[3]/p", "xpath:position"],
+        ["xpath=//p[contains(.,'Двете пароли не съвпадат')]", "xpath:innerText"]
+      ],
+      "value": "30000"
     }]
   }, {
     "id": "76318bc8-c2e8-4ea7-98ed-d58d7ee07671",
@@ -84,14 +139,14 @@
       "id": "746b648b-9098-4f30-af84-a59ca28a29e4",
       "comment": "",
       "command": "store",
-      "target": "YOUR_EMAIL@example.com",
+      "target": "kbwciwkcscrfibksuo@gonrr.net",
       "targets": [],
       "value": "email"
     }, {
       "id": "5b5d9fec-5d81-4306-96d8-7edb80c44adf",
       "comment": "",
       "command": "store",
-      "target": "YOUR_PASSWORD",
+      "target": "LxJ$E2W^NosQ",
       "targets": [],
       "value": "password"
     }, {
@@ -112,7 +167,7 @@
       "id": "a3d2555f-f7ce-49f5-a1a1-6b1e737b8ea4",
       "comment": "",
       "command": "pause",
-      "target": "2000",
+      "target": "10000",
       "targets": [],
       "value": ""
     }, {
@@ -147,15 +202,25 @@
       "id": "8cc8379d-0436-4a2f-a99d-0387119be8cb",
       "comment": "",
       "command": "waitForElementVisible",
-      "target": "css=#new_customer button",
-      "targets": [],
+      "target": "css=.buy > button",
+      "targets": [
+        ["css=.buy > button", "css:finder"],
+        ["xpath=(//button[@name='button'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/main/section/form/div[7]/button", "xpath:idRelative"],
+        ["xpath=//div[7]/button", "xpath:position"]
+      ],
       "value": "15000"
     }, {
-      "id": "bd8c8150-c722-42ad-a755-d7f07aaf163d",
+      "id": "e4ba65fd-9269-47d5-a538-44344dfaf052",
       "comment": "",
-      "command": "click",
-      "target": "css=#new_customer button",
-      "targets": [],
+      "command": "clickAt",
+      "target": "css=.buy > button",
+      "targets": [
+        ["css=.buy > button", "css:finder"],
+        ["xpath=(//button[@name='button'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/main/section/form/div[7]/button", "xpath:idRelative"],
+        ["xpath=//div[7]/button", "xpath:position"]
+      ],
       "value": ""
     }, {
       "id": "24996823-1015-49d4-907d-098ac8976580",
@@ -168,7 +233,7 @@
       "id": "df2cf64f-7e55-4864-ad5a-f3ac374c91d4",
       "comment": "",
       "command": "executeScript",
-      "target": "return location.pathname!=='/sign_in'",
+      "target": "return location.pathname=='/account'",
       "targets": [],
       "value": "r"
     }, {
@@ -302,14 +367,14 @@
       "id": "0dd8e21b-efb1-4c30-a6e3-9a6c908cff99",
       "comment": "",
       "command": "store",
-      "target": "YOUR_EMAIL@example.com",
+      "target": "kbwciwkcscrfibksuo@gonrr.net",
       "targets": [],
       "value": "email"
     }, {
       "id": "7100c615-4bf3-4555-9902-45924a6c5adb",
       "comment": "",
       "command": "store",
-      "target": "YOUR_PASSWORD",
+      "target": "LxJ$E2W^NosQ",
       "targets": [],
       "value": "password"
     }, {
@@ -362,18 +427,28 @@
       "targets": [],
       "value": ""
     }, {
-      "id": "b472d6d5-8750-4ba1-943f-4f7e941a2120",
+      "id": "40b5296d-4f5f-4bb7-af32-6c59d7471e44",
       "comment": "",
       "command": "waitForElementVisible",
-      "target": "css=#new_customer button",
-      "targets": [],
+      "target": "css=.buy > button",
+      "targets": [
+        ["css=.buy > button", "css:finder"],
+        ["xpath=(//button[@name='button'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/main/section/form/div[7]/button", "xpath:idRelative"],
+        ["xpath=//div[7]/button", "xpath:position"]
+      ],
       "value": "15000"
     }, {
-      "id": "401ae04e-bfde-473e-8e5e-27594313b44e",
+      "id": "6fa1efb2-6dbd-423b-908e-7b5b684ef691",
       "comment": "",
-      "command": "click",
-      "target": "css=#new_customer button",
-      "targets": [],
+      "command": "clickAt",
+      "target": "css=.buy > button",
+      "targets": [
+        ["css=.buy > button", "css:finder"],
+        ["xpath=(//button[@name='button'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/main/section/form/div[7]/button", "xpath:idRelative"],
+        ["xpath=//div[7]/button", "xpath:position"]
+      ],
       "value": ""
     }, {
       "id": "ddc1c9d7-f0f3-434a-8476-cb6986b38842",
@@ -1032,6 +1107,29 @@
       "targets": [],
       "value": ""
     }, {
+      "id": "805224ad-79c6-4da9-8800-f0b1a2d6bd72",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "xpath=//span[contains(.,'Продукти')]",
+      "targets": [
+        ["css=.primary > h2 > span", "css:finder"],
+        ["xpath=//header[@id='branding']/div/nav/div/h2/span", "xpath:idRelative"],
+        ["xpath=//h2/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Продукти')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "e518d41c-d811-42d6-876f-48cd70617296",
+      "comment": "",
+      "command": "waitForElementVisible",
+      "target": "xpath=//li/ul",
+      "targets": [
+        ["css=.current > ul", "css:finder"],
+        ["xpath=//header[@id='branding']/div/nav/div/ul/li/ul", "xpath:idRelative"],
+        ["xpath=//li/ul", "xpath:position"]
+      ],
+      "value": "15000"
+    }, {
       "id": "888011b3-20b7-4d93-906a-30d5cb10753d",
       "comment": "",
       "command": "waitForElementVisible",
@@ -1120,6 +1218,29 @@
       "targets": [],
       "value": ""
     }, {
+      "id": "1f3c80e5-5d32-40d9-9c24-db0e293534df",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "xpath=//span[contains(.,'Продукти')]",
+      "targets": [
+        ["css=.primary > h2 > span", "css:finder"],
+        ["xpath=//header[@id='branding']/div/nav/div/h2/span", "xpath:idRelative"],
+        ["xpath=//h2/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Продукти')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "b2f40941-c0a9-4b4d-b5a4-f41e80e85c67",
+      "comment": "",
+      "command": "waitForElementVisible",
+      "target": "xpath=//li/ul",
+      "targets": [
+        ["css=.current > ul", "css:finder"],
+        ["xpath=//header[@id='branding']/div/nav/div/ul/li/ul", "xpath:idRelative"],
+        ["xpath=//li/ul", "xpath:position"]
+      ],
+      "value": "15000"
+    }, {
       "id": "1ee6b0fc-4f2e-4f36-8e23-322e6eb77736",
       "comment": "",
       "command": "waitForElementVisible",
@@ -1193,6 +1314,29 @@
       "target": "/",
       "targets": [],
       "value": ""
+    }, {
+      "id": "a10b66f1-2394-465e-95af-5fb0d8f49a8a",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "xpath=//span[contains(.,'Продукти')]",
+      "targets": [
+        ["css=.primary > h2 > span", "css:finder"],
+        ["xpath=//header[@id='branding']/div/nav/div/h2/span", "xpath:idRelative"],
+        ["xpath=//h2/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Продукти')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "3d1cdb5d-03ea-46a2-9e07-a0f7a592c78e",
+      "comment": "",
+      "command": "waitForElementVisible",
+      "target": "xpath=//li/ul",
+      "targets": [
+        ["css=.current > ul", "css:finder"],
+        ["xpath=//header[@id='branding']/div/nav/div/ul/li/ul", "xpath:idRelative"],
+        ["xpath=//li/ul", "xpath:position"]
+      ],
+      "value": "15000"
     }, {
       "id": "2ae20837-2edd-4557-b59a-dd863cc9176e",
       "comment": "",
@@ -1292,6 +1436,29 @@
       "target": "/",
       "targets": [],
       "value": ""
+    }, {
+      "id": "561eb7cd-cff4-4466-87f6-c7315485907b",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "xpath=//span[contains(.,'Продукти')]",
+      "targets": [
+        ["css=.primary > h2 > span", "css:finder"],
+        ["xpath=//header[@id='branding']/div/nav/div/h2/span", "xpath:idRelative"],
+        ["xpath=//h2/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Продукти')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "4ca5c4ed-39be-4492-954a-a97f5ddfcdc0",
+      "comment": "",
+      "command": "waitForElementVisible",
+      "target": "xpath=//li/ul",
+      "targets": [
+        ["css=.current > ul", "css:finder"],
+        ["xpath=//header[@id='branding']/div/nav/div/ul/li/ul", "xpath:idRelative"],
+        ["xpath=//li/ul", "xpath:position"]
+      ],
+      "value": "15000"
     }, {
       "id": "4a24210a-021c-466b-aec2-6557db2d4f6b",
       "comment": "",
@@ -2014,8 +2181,12 @@
       "id": "d25b139c-16f1-4985-af91-e7c725a9f76c",
       "comment": "",
       "command": "waitForElementVisible",
-      "target": "xpath=//*[contains(text(),'Добави в количката')]",
-      "targets": [],
+      "target": "css=.add-to-cart span",
+      "targets": [
+        ["css=.add-to-cart span", "css:finder"],
+        ["xpath=//section[@id='features']/div/div/div[5]/button/span", "xpath:idRelative"],
+        ["xpath=//div[5]/button/span", "xpath:position"]
+      ],
       "value": "15000"
     }]
   }, {
@@ -3195,7 +3366,7 @@
     "persistSession": false,
     "parallel": false,
     "timeout": 300,
-    "tests": ["13e43a44-c727-48af-8799-b0ca757e3c5c", "76318bc8-c2e8-4ea7-98ed-d58d7ee07671", "be490cda-d399-4785-81af-0fd543d34767", "0dd6bdc5-c7c8-4ddd-a38d-dd66b8f36f36", "9ce4c234-37d5-43f8-b2d7-d28585ee88a7", "fd6046a2-1ec5-44d6-a6d6-61be7472cf11"]
+    "tests": ["13e43a44-c727-48af-8799-b0ca757e3c5c", "76318bc8-c2e8-4ea7-98ed-d58d7ee07671", "0dd6bdc5-c7c8-4ddd-a38d-dd66b8f36f36", "9ce4c234-37d5-43f8-b2d7-d28585ee88a7", "fd6046a2-1ec5-44d6-a6d6-61be7472cf11", "be490cda-d399-4785-81af-0fd543d34767"]
   }, {
     "id": "cf408667-123e-411f-9840-0516adf35360",
     "name": "Catalogue",
