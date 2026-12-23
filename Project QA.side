@@ -881,9 +881,14 @@
     }, {
       "id": "74afba14-c1cc-40c1-a6a9-acade2ebea60",
       "comment": "",
-      "command": "assertElementNotPresent",
-      "target": "css=a[href*='/bags-hp-']",
-      "targets": [],
+      "command": "assertElementPresent",
+      "target": "xpath=//h2[contains(.,'Няма резултат')]",
+      "targets": [
+        ["css=.error > h2", "css:finder"],
+        ["xpath=//div[@id='content']/div/div/h2", "xpath:idRelative"],
+        ["xpath=//div[7]/div/div/h2", "xpath:position"],
+        ["xpath=//h2[contains(.,'Няма резултат')]", "xpath:innerText"]
+      ],
       "value": ""
     }]
   }, {
@@ -2593,8 +2598,13 @@
       "id": "12357f41-fdae-41f6-9a0c-10d43fd8a981",
       "comment": "",
       "command": "click",
-      "target": "css=#cart-main tr.item input[name=commit]",
-      "targets": [],
+      "target": "\"css=#cart-main button[type='submit'], #cart-main input[type='submit']\"",
+      "targets": [
+        ["css=.interacted #cart_quantity", "css:finder"],
+        ["xpath=(//input[@id='cart_quantity'])[2]", "xpath:attributes"],
+        ["xpath=//table[@id='cart-main']/tbody/tr/td[4]/form/div/input", "xpath:idRelative"],
+        ["xpath=//td[4]/form/div/input", "xpath:position"]
+      ],
       "value": ""
     }, {
       "id": "0aab6bdc-924a-4e4c-93af-7ca39553434b",
@@ -2748,10 +2758,10 @@
       "targets": [],
       "value": ""
     }, {
-      "id": "e51eeb60-1862-4cdc-b9c5-e916f2b61b1f",
+      "id": "f97463ee-5e60-4763-9677-4778e559167a",
       "comment": "",
-      "command": "click",
-      "target": "css=#cart-main tr.item input[name=commit]",
+      "command": "runScript",
+      "target": "return JSON.stringify(   [...document.querySelectorAll('#cart-main tr.item form')].map(f => ({     action: f.action,     method: f.method,     html: f.innerHTML   })) );",
       "targets": [],
       "value": ""
     }, {
@@ -2906,20 +2916,6 @@
       "targets": [],
       "value": ""
     }, {
-      "id": "99008790-9d25-4fa1-b864-b6ed23e2c887",
-      "comment": "",
-      "command": "click",
-      "target": "css=#cart-main tr.item input[name=commit]",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "77bdc306-bbc6-4d19-8414-54b51a3b5e22",
-      "comment": "",
-      "command": "pause",
-      "target": "5000",
-      "targets": [],
-      "value": ""
-    }, {
       "id": "3ee49b36-3c49-4e36-a818-38a457906f37",
       "comment": "",
       "command": "open",
@@ -3036,13 +3032,6 @@
       "targets": [],
       "value": ""
     }, {
-      "id": "a93fb83e-32f6-4b4a-ae55-dcf4830c90ee",
-      "comment": "",
-      "command": "click",
-      "target": "css=#cart-main tr.item input[name=commit]",
-      "targets": [],
-      "value": ""
-    }, {
       "id": "71205cf0-3b04-45ce-be60-b85af4f1fb80",
       "comment": "",
       "command": "pause",
@@ -3082,20 +3071,6 @@
       "comment": "",
       "command": "pause",
       "target": "3000",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "553883f8-483a-4bde-a716-a79ac69b1207",
-      "comment": "",
-      "command": "click",
-      "target": "css=#cart-main tr.item input[name=commit]",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "bcc7c3d3-991c-4aa1-bb9a-1b152dbc2101",
-      "comment": "",
-      "command": "pause",
-      "target": "5000",
       "targets": [],
       "value": ""
     }, {
@@ -3217,10 +3192,10 @@
     }, {
       "id": "2d43c6fe-7b40-4db6-a48b-badb89c12252",
       "comment": "",
-      "command": "click",
+      "command": "",
       "target": "css=#cart-main tr.item input[name=commit]",
       "targets": [],
-      "value": ""
+      "value": "30000"
     }, {
       "id": "1a6544fd-9289-4666-9a3f-c33320551fc3",
       "comment": "",
