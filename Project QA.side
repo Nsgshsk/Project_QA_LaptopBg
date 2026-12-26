@@ -881,9 +881,14 @@
     }, {
       "id": "74afba14-c1cc-40c1-a6a9-acade2ebea60",
       "comment": "",
-      "command": "assertElementNotPresent",
-      "target": "css=a[href*='/bags-hp-']",
-      "targets": [],
+      "command": "assertElementPresent",
+      "target": "xpath=//h2[contains(.,'Няма резултат')]",
+      "targets": [
+        ["css=.error > h2", "css:finder"],
+        ["xpath=//div[@id='content']/div/div/h2", "xpath:idRelative"],
+        ["xpath=//div[7]/div/div/h2", "xpath:position"],
+        ["xpath=//h2[contains(.,'Няма резултат')]", "xpath:innerText"]
+      ],
       "value": ""
     }]
   }, {
@@ -1833,16 +1838,9 @@
       "id": "d7a5d05d-966a-4628-9e41-9e19917a373e",
       "comment": "",
       "command": "executeScript",
-      "target": "var p=Array.from(document.body.innerText.matchAll(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/g),function(m){return parseFloat(m[1].replace(',','.'))});return p;",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});var p=cards.map(function(li){var t=li.textContent.replace(/ПЦД:\\s*\\d+(?:[.,]\\d+)?\\s*€\\s*(\\([^)]*\\))?/g,'');var m=t.match(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/);return m?parseFloat(m[1].replace(',','.')):NaN});return p.length>0&&p.every(function(x){return x>=500&&x<=599});",
       "targets": [],
       "value": "r"
-    }, {
-      "id": "ad687a39-e4f8-4519-97cc-f78f988c2bef",
-      "comment": "",
-      "command": "echo",
-      "target": "${r}",
-      "targets": [],
-      "value": ""
     }, {
       "id": "06332baf-e8d8-45bf-b3b6-76a7ae7de734",
       "comment": "",
@@ -1858,7 +1856,7 @@
       "id": "a6f57ef4-fd4e-4ab3-a441-a20f4d95c777",
       "comment": "",
       "command": "open",
-      "target": "/laptops-all?search%5Bprice_btw%5D%5B%5D=800__999",
+      "target": "https://laptop.bg/laptops-all?search%5Bprice_btw%5D%5B%5D=800__999&search%5Bprice_gte%5D=&search%5Bprice_lte%5D=&search%5Bmeta_sort%5D=promo_asc",
       "targets": [],
       "value": ""
     }, {
@@ -1872,7 +1870,7 @@
       "id": "45f85fdd-718d-4ccd-936e-0fba3a862cca",
       "comment": "",
       "command": "executeScript",
-      "target": "var p=Array.from(document.body.innerText.matchAll(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/g),function(m){return parseFloat(m[1].replace(',','.'))});return p.length>0 && p.every(function(x){return x>=800 && x<=999})",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});var p=cards.map(function(li){var t=li.textContent.replace(/ПЦД:\\s*\\d+(?:[.,]\\d+)?\\s*€\\s*(\\([^)]*\\))?/g,'');var m=t.match(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/);return m?parseFloat(m[1].replace(',','.')):NaN});return p.length>0&&p.every(function(x){return x>=800&&x<=999});",
       "targets": [],
       "value": "r"
     }, {
@@ -1904,7 +1902,7 @@
       "id": "c96de37b-af0e-4753-b406-ce72f73b077d",
       "comment": "",
       "command": "executeScript",
-      "target": "var p=Array.from(document.body.innerText.matchAll(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/g),function(m){return parseFloat(m[1].replace(',','.'))});return p.length>0 && p.every(function(x){return x>=1000 && x<=1500})",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});var p=cards.map(function(li){var t=li.textContent.replace(/ПЦД:\\s*\\d+(?:[.,]\\d+)?\\s*€\\s*(\\([^)]*\\))?/g,'');var m=t.match(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/);return m?parseFloat(m[1].replace(',','.')):NaN});return p.length>0&&p.every(function(x){return x>=1000&&x<=1500});",
       "targets": [],
       "value": "r"
     }, {
@@ -1936,7 +1934,7 @@
       "id": "e5b49b71-c6d9-4560-b064-cee68b599456",
       "comment": "",
       "command": "executeScript",
-      "target": "var b=Array.from(document.querySelectorAll('a[href]'),function(a){var m=a.getAttribute('href').match(/\\/laptops-(asus|dell|lenovo|acer|hp|msi|apple|gigabyte|microsoft)-/);return m?m[1]:null}).filter(Boolean);return b.length>0 && b.every(function(x){return x==='asus'})",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});var b=cards.map(function(li){var a=li.querySelector('a[href*=\"/laptops-\"]');var m=a&&a.getAttribute('href').match(/\\/laptops-([a-z]+)-/);return m?m[1]:null});return b.length>0&&b.every(function(x){return x==='asus'});",
       "targets": [],
       "value": "r"
     }, {
@@ -1968,7 +1966,7 @@
       "id": "7e61e443-76ff-4353-8ebf-27145c52e1f9",
       "comment": "",
       "command": "executeScript",
-      "target": "var b=Array.from(document.querySelectorAll('a[href]'),function(a){var m=a.getAttribute('href').match(/\\/laptops-(asus|dell|lenovo|acer|hp|msi|apple|gigabyte|microsoft)-/);return m?m[1]:null}).filter(Boolean);return b.length>0 && b.every(function(x){return x==='lenovo'})",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});var b=cards.map(function(li){var a=li.querySelector('a[href*=\"/laptops-\"]');var m=a&&a.getAttribute('href').match(/\\/laptops-([a-z]+)-/);return m?m[1]:null});return b.length>0&&b.every(function(x){return x==='lenovo'});",
       "targets": [],
       "value": "r"
     }, {
@@ -1982,7 +1980,7 @@
       "id": "cfa3b5c5-54e7-422f-84dc-d80bd238178e",
       "comment": "",
       "command": "executeScript",
-      "target": "var p=Array.from(document.body.innerText.matchAll(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/g),function(m){return parseFloat(m[1].replace(',','.'))});return p.length>0 && p.every(function(x){return x>=500 && x<=1500})",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});var p=cards.map(function(li){var t=li.textContent.replace(/ПЦД:\\s*\\d+(?:[.,]\\d+)?\\s*€\\s*(\\([^)]*\\))?/g,'');var m=t.match(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/);return m?parseFloat(m[1].replace(',','.')):NaN});return p.length>0&&p.every(function(x){return x>=500&&x<=1500});",
       "targets": [],
       "value": "r"
     }, {
@@ -2014,7 +2012,7 @@
       "id": "ed88d309-6e45-46e3-b22e-84a7970f6878",
       "comment": "",
       "command": "executeScript",
-      "target": "var p=Array.from(document.body.innerText.matchAll(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/g),function(m){return parseFloat(m[1].replace(',','.'))});return p.length===0",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});return document.body.textContent.includes('Активни филтри')&&cards.length===0;",
       "targets": [],
       "value": "r"
     }, {
@@ -2046,7 +2044,7 @@
       "id": "2d479462-76eb-454e-895d-0848fd296ad1",
       "comment": "",
       "command": "executeScript",
-      "target": "var p=Array.from(document.body.innerText.matchAll(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/g),function(m){return parseFloat(m[1].replace(',','.'))});return p.length===0",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});return document.body.textContent.includes('Активни филтри')&&cards.length===0;",
       "targets": [],
       "value": "r"
     }, {
@@ -2593,8 +2591,13 @@
       "id": "12357f41-fdae-41f6-9a0c-10d43fd8a981",
       "comment": "",
       "command": "click",
-      "target": "css=#cart-main tr.item input[name=commit]",
-      "targets": [],
+      "target": "\"css=#cart-main button[type='submit'], #cart-main input[type='submit']\"",
+      "targets": [
+        ["css=.interacted #cart_quantity", "css:finder"],
+        ["xpath=(//input[@id='cart_quantity'])[2]", "xpath:attributes"],
+        ["xpath=//table[@id='cart-main']/tbody/tr/td[4]/form/div/input", "xpath:idRelative"],
+        ["xpath=//td[4]/form/div/input", "xpath:position"]
+      ],
       "value": ""
     }, {
       "id": "0aab6bdc-924a-4e4c-93af-7ca39553434b",
@@ -2748,10 +2751,10 @@
       "targets": [],
       "value": ""
     }, {
-      "id": "e51eeb60-1862-4cdc-b9c5-e916f2b61b1f",
+      "id": "f97463ee-5e60-4763-9677-4778e559167a",
       "comment": "",
-      "command": "click",
-      "target": "css=#cart-main tr.item input[name=commit]",
+      "command": "runScript",
+      "target": "return JSON.stringify(   [...document.querySelectorAll('#cart-main tr.item form')].map(f => ({     action: f.action,     method: f.method,     html: f.innerHTML   })) );",
       "targets": [],
       "value": ""
     }, {
@@ -2906,20 +2909,6 @@
       "targets": [],
       "value": ""
     }, {
-      "id": "99008790-9d25-4fa1-b864-b6ed23e2c887",
-      "comment": "",
-      "command": "click",
-      "target": "css=#cart-main tr.item input[name=commit]",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "77bdc306-bbc6-4d19-8414-54b51a3b5e22",
-      "comment": "",
-      "command": "pause",
-      "target": "5000",
-      "targets": [],
-      "value": ""
-    }, {
       "id": "3ee49b36-3c49-4e36-a818-38a457906f37",
       "comment": "",
       "command": "open",
@@ -3036,13 +3025,6 @@
       "targets": [],
       "value": ""
     }, {
-      "id": "a93fb83e-32f6-4b4a-ae55-dcf4830c90ee",
-      "comment": "",
-      "command": "click",
-      "target": "css=#cart-main tr.item input[name=commit]",
-      "targets": [],
-      "value": ""
-    }, {
       "id": "71205cf0-3b04-45ce-be60-b85af4f1fb80",
       "comment": "",
       "command": "pause",
@@ -3082,20 +3064,6 @@
       "comment": "",
       "command": "pause",
       "target": "3000",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "553883f8-483a-4bde-a716-a79ac69b1207",
-      "comment": "",
-      "command": "click",
-      "target": "css=#cart-main tr.item input[name=commit]",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "bcc7c3d3-991c-4aa1-bb9a-1b152dbc2101",
-      "comment": "",
-      "command": "pause",
-      "target": "5000",
       "targets": [],
       "value": ""
     }, {
@@ -3217,10 +3185,10 @@
     }, {
       "id": "2d43c6fe-7b40-4db6-a48b-badb89c12252",
       "comment": "",
-      "command": "click",
+      "command": "",
       "target": "css=#cart-main tr.item input[name=commit]",
       "targets": [],
-      "value": ""
+      "value": "30000"
     }, {
       "id": "1a6544fd-9289-4666-9a3f-c33320551fc3",
       "comment": "",
