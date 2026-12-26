@@ -1838,16 +1838,9 @@
       "id": "d7a5d05d-966a-4628-9e41-9e19917a373e",
       "comment": "",
       "command": "executeScript",
-      "target": "var p=Array.from(document.body.innerText.matchAll(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/g),function(m){return parseFloat(m[1].replace(',','.'))});return p;",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});var p=cards.map(function(li){var t=li.textContent.replace(/ПЦД:\\s*\\d+(?:[.,]\\d+)?\\s*€\\s*(\\([^)]*\\))?/g,'');var m=t.match(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/);return m?parseFloat(m[1].replace(',','.')):NaN});return p.length>0&&p.every(function(x){return x>=500&&x<=599});",
       "targets": [],
       "value": "r"
-    }, {
-      "id": "ad687a39-e4f8-4519-97cc-f78f988c2bef",
-      "comment": "",
-      "command": "echo",
-      "target": "${r}",
-      "targets": [],
-      "value": ""
     }, {
       "id": "06332baf-e8d8-45bf-b3b6-76a7ae7de734",
       "comment": "",
@@ -1863,7 +1856,7 @@
       "id": "a6f57ef4-fd4e-4ab3-a441-a20f4d95c777",
       "comment": "",
       "command": "open",
-      "target": "/laptops-all?search%5Bprice_btw%5D%5B%5D=800__999",
+      "target": "https://laptop.bg/laptops-all?search%5Bprice_btw%5D%5B%5D=800__999&search%5Bprice_gte%5D=&search%5Bprice_lte%5D=&search%5Bmeta_sort%5D=promo_asc",
       "targets": [],
       "value": ""
     }, {
@@ -1877,7 +1870,7 @@
       "id": "45f85fdd-718d-4ccd-936e-0fba3a862cca",
       "comment": "",
       "command": "executeScript",
-      "target": "var p=Array.from(document.body.innerText.matchAll(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/g),function(m){return parseFloat(m[1].replace(',','.'))});return p.length>0 && p.every(function(x){return x>=800 && x<=999})",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});var p=cards.map(function(li){var t=li.textContent.replace(/ПЦД:\\s*\\d+(?:[.,]\\d+)?\\s*€\\s*(\\([^)]*\\))?/g,'');var m=t.match(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/);return m?parseFloat(m[1].replace(',','.')):NaN});return p.length>0&&p.every(function(x){return x>=800&&x<=999});",
       "targets": [],
       "value": "r"
     }, {
@@ -1909,7 +1902,7 @@
       "id": "c96de37b-af0e-4753-b406-ce72f73b077d",
       "comment": "",
       "command": "executeScript",
-      "target": "var p=Array.from(document.body.innerText.matchAll(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/g),function(m){return parseFloat(m[1].replace(',','.'))});return p.length>0 && p.every(function(x){return x>=1000 && x<=1500})",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});var p=cards.map(function(li){var t=li.textContent.replace(/ПЦД:\\s*\\d+(?:[.,]\\d+)?\\s*€\\s*(\\([^)]*\\))?/g,'');var m=t.match(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/);return m?parseFloat(m[1].replace(',','.')):NaN});return p.length>0&&p.every(function(x){return x>=1000&&x<=1500});",
       "targets": [],
       "value": "r"
     }, {
@@ -1941,7 +1934,7 @@
       "id": "e5b49b71-c6d9-4560-b064-cee68b599456",
       "comment": "",
       "command": "executeScript",
-      "target": "var b=Array.from(document.querySelectorAll('a[href]'),function(a){var m=a.getAttribute('href').match(/\\/laptops-(asus|dell|lenovo|acer|hp|msi|apple|gigabyte|microsoft)-/);return m?m[1]:null}).filter(Boolean);return b.length>0 && b.every(function(x){return x==='asus'})",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});var b=cards.map(function(li){var a=li.querySelector('a[href*=\"/laptops-\"]');var m=a&&a.getAttribute('href').match(/\\/laptops-([a-z]+)-/);return m?m[1]:null});return b.length>0&&b.every(function(x){return x==='asus'});",
       "targets": [],
       "value": "r"
     }, {
@@ -1973,7 +1966,7 @@
       "id": "7e61e443-76ff-4353-8ebf-27145c52e1f9",
       "comment": "",
       "command": "executeScript",
-      "target": "var b=Array.from(document.querySelectorAll('a[href]'),function(a){var m=a.getAttribute('href').match(/\\/laptops-(asus|dell|lenovo|acer|hp|msi|apple|gigabyte|microsoft)-/);return m?m[1]:null}).filter(Boolean);return b.length>0 && b.every(function(x){return x==='lenovo'})",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});var b=cards.map(function(li){var a=li.querySelector('a[href*=\"/laptops-\"]');var m=a&&a.getAttribute('href').match(/\\/laptops-([a-z]+)-/);return m?m[1]:null});return b.length>0&&b.every(function(x){return x==='lenovo'});",
       "targets": [],
       "value": "r"
     }, {
@@ -1987,7 +1980,7 @@
       "id": "cfa3b5c5-54e7-422f-84dc-d80bd238178e",
       "comment": "",
       "command": "executeScript",
-      "target": "var p=Array.from(document.body.innerText.matchAll(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/g),function(m){return parseFloat(m[1].replace(',','.'))});return p.length>0 && p.every(function(x){return x>=500 && x<=1500})",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});var p=cards.map(function(li){var t=li.textContent.replace(/ПЦД:\\s*\\d+(?:[.,]\\d+)?\\s*€\\s*(\\([^)]*\\))?/g,'');var m=t.match(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/);return m?parseFloat(m[1].replace(',','.')):NaN});return p.length>0&&p.every(function(x){return x>=500&&x<=1500});",
       "targets": [],
       "value": "r"
     }, {
@@ -2019,7 +2012,7 @@
       "id": "ed88d309-6e45-46e3-b22e-84a7970f6878",
       "comment": "",
       "command": "executeScript",
-      "target": "var p=Array.from(document.body.innerText.matchAll(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/g),function(m){return parseFloat(m[1].replace(',','.'))});return p.length===0",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});return document.body.textContent.includes('Активни филтри')&&cards.length===0;",
       "targets": [],
       "value": "r"
     }, {
@@ -2051,7 +2044,7 @@
       "id": "2d479462-76eb-454e-895d-0848fd296ad1",
       "comment": "",
       "command": "executeScript",
-      "target": "var p=Array.from(document.body.innerText.matchAll(/Цена:\\s*(\\d+(?:[.,]\\d+)?)\\s*€/g),function(m){return parseFloat(m[1].replace(',','.'))});return p.length===0",
+      "target": "var cards=Array.from(document.querySelectorAll('li')).filter(function(li){var t=li.textContent;return t.includes('Цена:')&&t.includes('Сравни')});return document.body.textContent.includes('Активни филтри')&&cards.length===0;",
       "targets": [],
       "value": "r"
     }, {
